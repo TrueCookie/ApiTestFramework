@@ -17,7 +17,8 @@ namespace ApiTestFramework.Clients
             var options = new RestClientOptions(_settings.BaseUrl)
             {
                 Timeout = TimeSpan.FromSeconds(_settings.Timeout),
-                ThrowOnAnyError = false // Мы сами будем обрабатывать ошибки
+                ThrowOnAnyError = false, // Мы сами будем обрабатывать ошибки
+                FollowRedirects = false
             };
             
             _client = new RestClient(options);
