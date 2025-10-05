@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  httpbin:
+    image: kennethreitz/httpbin
+    container_name: httpbin-test-api
+    ports:
+      - "8080:80"
+    networks:
+      - test-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/status/200"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+networks:
+  test-network:
+    driver: bridge
