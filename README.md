@@ -137,17 +137,11 @@ docker-compose up -d
 ```json
 
 {
-
-&nbsp; "ApiSettings": {
-
-&nbsp;   "BaseUrl": "http://localhost:8080",
-
-&nbsp;   "Timeout": 30,
-
-&nbsp;   "RetryCount": 3
-
-&nbsp; }
-
+  "ApiSettings": {
+  "BaseUrl": "http://localhost:8080",
+  "Timeout": 30,
+  "RetryCount": 3
+  }
 }
 
 ```
