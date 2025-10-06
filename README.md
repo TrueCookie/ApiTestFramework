@@ -171,9 +171,9 @@ public async Task GetStatus_200_ReturnsSuccess()
 
 {
 
-&nbsp;   var response = await _client.GetStatus(200);
+   var response = await _client.GetStatus(200);
 
-&nbsp;   response.StatusCode.Should().Be(HttpStatusCode.OK);
+   response.StatusCode.Should().Be(HttpStatusCode.OK);
 
 }
 
@@ -193,13 +193,13 @@ public async Task GetStatus_200_ReturnsSuccess()
 
 public async Task GetStatus_VariousCodes_ReturnsExpectedStatusCode(
 
-&nbsp;   int requestedCode, HttpStatusCode expectedStatus)
+   int requestedCode, HttpStatusCode expectedStatus)
 
 {
 
-&nbsp;   var response = await _client.GetStatus(requestedCode);
+   var response = await _client.GetStatus(requestedCode);
 
-&nbsp;   response.StatusCode.Should().Be(expectedStatus);
+   response.StatusCode.Should().Be(expectedStatus);
 
 }
 
@@ -257,43 +257,43 @@ dotnet test --filter "Category=Smoke"
 
 stages:
 
-&nbsp; - build
+ - build
 
-&nbsp; - test
+ - test
 
 
 
 build:
 
-&nbsp; stage: build
+ stage: build
 
-&nbsp; script:
+ script:
 
-&nbsp;   - dotnet restore
+   - dotnet restore
 
-&nbsp;   - dotnet build
+   - dotnet build
 
 
 
 functional_tests:
 
-&nbsp; stage: test
+ stage: test
 
-&nbsp; services:
+ services:
 
-&nbsp;   - name: kennethreitz/httpbin
+   - name: kennethreitz/httpbin
 
-&nbsp;     alias: httpbin
+     alias: httpbin
 
-&nbsp; script:
+ script:
 
-&nbsp;   - dotnet test --logger "trx;LogFileName=test_results.xml"
+   - dotnet test --logger "trx;LogFileName=test_results.xml"
 
-&nbsp; artifacts:
+ artifacts:
 
-&nbsp;   reports:
+   reports:
 
-&nbsp;     junit: "**/test_results.xml"
+     junit: "**/test_results.xml"
 
 ```
 
