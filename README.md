@@ -1,94 +1,45 @@
-\# API Test Framework - QA Automation Project
-
-
+# API Test Framework - QA Automation Project
 
 Автоматизированное тестирование REST API с использованием C#, NUnit и RestSharp.
 
-
-
-\## 📋 Описание
-
-
-
+## 📋 Описание
 Тестовый фреймворк для функционального и нагрузочного тестирования REST API. Разработан в рамках подготовки к вакансии QA Automation Engineer.
 
+## 🛠 Технологический стек
+- **Язык:** C# (.NET 8.0)
+- **Тестовый фреймворк:** NUnit 3.14
+- **HTTP клиент:** RestSharp 110.2
+- **Assertions:** FluentAssertions 6.12
+- **Логирование:** Serilog (опционально)
+- **Retry политики:** Polly (опционально)
+- **CI/CD:** GitLab CI / Jenkins (готово к интеграции)
 
-
-\## 🛠 Технологический стек
-
-
-
-\- \*\*Язык:\*\* C# (.NET 8.0)
-
-\- \*\*Тестовый фреймворк:\*\* NUnit 3.14
-
-\- \*\*HTTP клиент:\*\* RestSharp 110.2
-
-\- \*\*Assertions:\*\* FluentAssertions 6.12
-
-\- \*\*Логирование:\*\* Serilog (опционально)
-
-\- \*\*Retry политики:\*\* Polly (опционально)
-
-\- \*\*CI/CD:\*\* GitLab CI / Jenkins (готово к интеграции)
-
-
-
-\## 🏗 Структура проекта
-
-
-
+## 🏗 Структура проекта
 ```
-
 ApiTestFramework/
-
 ├── Clients/              # API клиенты (Page Object Pattern)
-
 │   └── HttpBinClient.cs
-
 ├── Models/               # Модели данных (Request/Response)
-
 │   └── PostResponse.cs
-
 ├── Tests/                # Тестовые сценарии
-
 │   ├── StatusCodeTests.cs
-
 │   ├── PostRequestTests.cs
-
 │   ├── HeadersTests.cs
-
 │   └── DelayTests.cs
-
 ├── Configuration/        # Конфигурация и настройки
-
 │   └── TestSettings.cs
-
 ├── appsettings.json      # Конфигурационный файл
-
 └── README.md
-
 ```
 
+## 🚀 Быстрый старт
 
-
-\## 🚀 Быстрый старт
-
-
-
-\### Предварительные требования
-
-
-
-\- .NET SDK 8.0+
-
-\- Docker (для тестового API)
-
-\- Git
-
-
-
-\### 1. Клонирование репозитория
+### Предварительные требования
+- .NET SDK 8.0+
+- Docker (для тестового API)
+- Git
+- 
+### 1. Клонирование репозитория
 
 
 
@@ -102,11 +53,11 @@ cd ApiTestFramework
 
 
 
-\### 2. Запуск тестового API
+### 2. Запуск тестового API
 
 
 
-\#### Локально (Docker):
+#### Локально (Docker):
 
 ```bash
 
@@ -116,7 +67,7 @@ docker run -d -p 8080:80 kennethreitz/httpbin
 
 
 
-\#### Или через docker-compose:
+#### Или через docker-compose:
 
 ```bash
 
@@ -126,7 +77,7 @@ docker-compose up -d
 
 
 
-\### 3. Настройка конфигурации
+### 3. Настройка конфигурации
 
 
 
@@ -148,7 +99,7 @@ docker-compose up -d
 
 
 
-\### 4. Установка зависимостей
+### 4. Установка зависимостей
 
 
 
@@ -160,67 +111,67 @@ dotnet restore
 
 
 
-\### 5. Запуск тестов
+### 5. Запуск тестов
 
 
 
 ```bash
 
-\# Все тесты
+# Все тесты
 
 dotnet test
 
 
 
-\# С подробным выводом
+# С подробным выводом
 
 dotnet test --logger "console;verbosity=detailed"
 
 
 
-\# Только определенная категория
+# Только определенная категория
 
 dotnet test --filter "Category=Functional"
 
 
 
-\# Конкретный тест
+# Конкретный тест
 
-dotnet test --filter "FullyQualifiedName~GetStatus\_200\_ReturnsSuccess"
+dotnet test --filter "FullyQualifiedName~GetStatus_200_ReturnsSuccess"
 
 ```
 
 
 
-\## 📊 Категории тестов
+## 📊 Категории тестов
 
 
 
-\- \*\*Functional\*\* - Функциональные тесты (проверка бизнес-логики)
+- **Functional** - Функциональные тесты (проверка бизнес-логики)
 
-\- \*\*Smoke\*\* - Smoke тесты (быстрая проверка основных функций)
+- **Smoke** - Smoke тесты (быстрая проверка основных функций)
 
-\- \*\*Regression\*\* - Регрессионные тесты
+- **Regression** - Регрессионные тесты
 
-\- \*\*Performance\*\* - Тесты производительности (в разработке)
-
-
-
-\## 🧪 Примеры тестов
+- **Performance** - Тесты производительности (в разработке)
 
 
 
-\### Проверка статус кодов
+## 🧪 Примеры тестов
+
+
+
+### Проверка статус кодов
 
 ```csharp
 
-\[Test]
+[Test]
 
-public async Task GetStatus\_200\_ReturnsSuccess()
+public async Task GetStatus_200_ReturnsSuccess()
 
 {
 
-&nbsp;   var response = await \_client.GetStatus(200);
+&nbsp;   var response = await _client.GetStatus(200);
 
 &nbsp;   response.StatusCode.Should().Be(HttpStatusCode.OK);
 
@@ -230,23 +181,23 @@ public async Task GetStatus\_200\_ReturnsSuccess()
 
 
 
-\### Параметризованные тесты
+### Параметризованные тесты
 
 ```csharp
 
-\[TestCase(200, HttpStatusCode.OK)]
+[TestCase(200, HttpStatusCode.OK)]
 
-\[TestCase(404, HttpStatusCode.NotFound)]
+[TestCase(404, HttpStatusCode.NotFound)]
 
-\[TestCase(500, HttpStatusCode.InternalServerError)]
+[TestCase(500, HttpStatusCode.InternalServerError)]
 
-public async Task GetStatus\_VariousCodes\_ReturnsExpectedStatusCode(
+public async Task GetStatus_VariousCodes_ReturnsExpectedStatusCode(
 
 &nbsp;   int requestedCode, HttpStatusCode expectedStatus)
 
 {
 
-&nbsp;   var response = await \_client.GetStatus(requestedCode);
+&nbsp;   var response = await _client.GetStatus(requestedCode);
 
 &nbsp;   response.StatusCode.Should().Be(expectedStatus);
 
@@ -256,11 +207,11 @@ public async Task GetStatus\_VariousCodes\_ReturnsExpectedStatusCode(
 
 
 
-\## 🔧 Конфигурация для разных окружений
+## 🔧 Конфигурация для разных окружений
 
 
 
-\### Локальная разработка
+### Локальная разработка
 
 ```bash
 
@@ -270,11 +221,11 @@ dotnet test
 
 
 
-\### Staging окружение
+### Staging окружение
 
 ```bash
 
-$env:TEST\_ENV="staging"
+$env:TEST_ENV="staging"
 
 dotnet test
 
@@ -282,11 +233,11 @@ dotnet test
 
 
 
-\### Production (Smoke тесты)
+### Production (Smoke тесты)
 
 ```bash
 
-$env:TEST\_ENV="prod"
+$env:TEST_ENV="prod"
 
 dotnet test --filter "Category=Smoke"
 
@@ -294,11 +245,11 @@ dotnet test --filter "Category=Smoke"
 
 
 
-\## 📈 CI/CD интеграция
+## 📈 CI/CD интеграция
 
 
 
-\### GitLab CI пример (.gitlab-ci.yml):
+### GitLab CI пример (.gitlab-ci.yml):
 
 
 
@@ -324,7 +275,7 @@ build:
 
 
 
-functional\_tests:
+functional_tests:
 
 &nbsp; stage: test
 
@@ -336,37 +287,37 @@ functional\_tests:
 
 &nbsp; script:
 
-&nbsp;   - dotnet test --logger "trx;LogFileName=test\_results.xml"
+&nbsp;   - dotnet test --logger "trx;LogFileName=test_results.xml"
 
 &nbsp; artifacts:
 
 &nbsp;   reports:
 
-&nbsp;     junit: "\*\*/test\_results.xml"
+&nbsp;     junit: "**/test_results.xml"
 
 ```
 
 
 
-\## 📝 Отчеты
+## 📝 Отчеты
 
 
 
 Результаты тестов сохраняются в:
 
-\- `TestResults/` - TRX файлы
+- `TestResults/` - TRX файлы
 
-\- `logs/` - Логи выполнения (Serilog)
+- `logs/` - Логи выполнения (Serilog)
 
-\- `reports/` - HTML отчеты (опционально)
-
-
-
-\## 🐛 Troubleshooting
+- `reports/` - HTML отчеты (опционально)
 
 
 
-\### Тесты падают с "Connection refused"
+## 🐛 Troubleshooting
+
+
+
+### Тесты падают с "Connection refused"
 
 
 
@@ -380,7 +331,7 @@ curl http://localhost:8080/status/200
 
 
 
-\### Timeout ошибки
+### Timeout ошибки
 
 
 
@@ -394,7 +345,7 @@ curl http://localhost:8080/status/200
 
 
 
-\### Проблемы с портами
+### Проблемы с портами
 
 
 
@@ -402,31 +353,31 @@ curl http://localhost:8080/status/200
 
 
 
-\## 📚 Полезные команды
+## 📚 Полезные команды
 
 
 
 ```bash
 
-\# Очистка проекта
+# Очистка проекта
 
 dotnet clean
 
 
 
-\# Пересборка
+# Пересборка
 
 dotnet build --no-incremental
 
 
 
-\# Запуск с фильтрацией
+# Запуск с фильтрацией
 
 dotnet test --filter "TestCategory=Smoke"
 
 
 
-\# Генерация coverage отчета
+# Генерация coverage отчета
 
 dotnet test /p:CollectCoverage=true /p:CoverletOutputFormat=opencover
 
@@ -434,23 +385,23 @@ dotnet test /p:CollectCoverage=true /p:CoverletOutputFormat=opencover
 
 
 
-\## 🎯 TODO / Roadmap
+## 🎯 TODO / Roadmap
 
 
 
-\- \[ ] Добавить Allure отчеты
+- [ ] Добавить Allure отчеты
 
-\- \[ ] Реализовать нагрузочное тестирование (NBomber)
+- [ ] Реализовать нагрузочное тестирование (NBomber)
 
-\- \[ ] Добавить contract testing (Pact)
+- [ ] Добавить contract testing (Pact)
 
-\- \[ ] Интеграция с Kubernetes
+- [ ] Интеграция с Kubernetes
 
-\- \[ ] BDD тесты (SpecFlow)
+- [ ] BDD тесты (SpecFlow)
 
 
 
-\## 👤 Автор
+## 👤 Автор
 
 
 
@@ -458,7 +409,7 @@ dotnet test /p:CollectCoverage=true /p:CoverletOutputFormat=opencover
 
 
 
-\## 📄 Лицензия
+## 📄 Лицензия
 
 
 
@@ -470,7 +421,7 @@ MIT License
 
 
 
-\*\*Дата создания:\*\* 2025  
+**Дата создания:** 2025  
 
-\*\*Последнее обновление:\*\* 2025-10-05
+**Последнее обновление:** 2025-10-05
 
